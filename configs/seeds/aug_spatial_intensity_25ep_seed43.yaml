@@ -1,0 +1,38 @@
+experiment_name: aug_spatial_intensity_25ep_seed43
+seed: 43
+device: cuda
+checkpoint_dir: /kaggle/working/checkpoints
+data:
+  root_dir: dataset/BraTs2020/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData
+  val_frac: 0.15
+  split_seed: 42
+  norm_strategy: percentile_clip
+  patch_size:
+  - 128
+  - 128
+  - 128
+model:
+  in_channels: 4
+  num_classes: 4
+  base_channels: 16
+  depth: 4
+loss:
+  dice_weight: 1.0
+  ce_weight: 1.0
+  include_background: false
+augmentation:
+  enabled: true
+  spatial: true
+  intensity: true
+  batch_mixer: none
+train:
+  epochs: 25
+  batch_size: 2
+  accumulate_grad_batches: 4
+  num_workers: 4
+  lr: 0.001
+  weight_decay: 1.0e-05
+  amp: true
+  early_stop_patience: 8
+eval:
+  overlap: 0.5

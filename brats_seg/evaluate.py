@@ -115,6 +115,19 @@ def evaluate(cfg_path, checkpoint, split="val"):
         "norm_strategy": cfg.data.get("norm_strategy"),
         "augmentation": cfg.get("augmentation", {}),
         "seed": seed,
+        "split_seed": cfg.data.get("split_seed", 42),
+        "val_ids": sorted(val_ids),
+        # recorded so a result is self-describing: a budget comparison is only
+        # valid between runs whose architecture/patch settings are identical
+        "arch": {
+            "patch_size": list(cfg.data.get("patch_size", [96, 96, 96])),
+            "base_channels": cfg.model.get("base_channels"),
+            "depth": cfg.model.get("depth"),
+            "batch_size": cfg.train.get("batch_size"),
+            "accumulate_grad_batches": cfg.train.get("accumulate_grad_batches"),
+            "epochs": cfg.train.get("epochs"),
+            "early_stop_patience": cfg.train.get("early_stop_patience"),
+        },
         "aggregate": agg,
         "per_case": case_results,
     }
